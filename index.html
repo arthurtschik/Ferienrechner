@@ -122,6 +122,23 @@
     <summary id="newsTitle">Was ist neu?</summary>
     <div id="newsBody" class="nb"></div>
   </details>
+  <details id="features" class="news">
+    <summary>Was kann die App?</summary>
+    <div class="nb">
+      <ul>
+        <li><strong>Stundenrechner:</strong> Soll-Stunden und aktuellen Stand (Std und Min, auch Minus) eingeben – die App rechnet aus, wie viele Stunden du bis zu den Ferien noch sammeln musst.</li>
+        <li><strong>Mehrarbeit:</strong> Zeigt, wie viel mehr du pro Tag und pro Woche arbeiten musst und welcher Stand nach den Ferien übrig bleibt.</li>
+        <li><strong>Ferien und Brückentage:</strong> Frei auswählbar, mit Knopf „Alle Arbeitstage“ und einzeln abwählbaren Tagen. Brückentage erkennt die App automatisch.</li>
+        <li><strong>Schulferien online:</strong> Aktuelle Termine für alle 16 Bundesländer, bei jedem Start abgeglichen.</li>
+        <li><strong>Feiertage:</strong> Gesetzliche Feiertage aller Bundesländer sind fest eingebaut und werden mit eingerechnet. In Niedersachsen gelten auch Heiligabend und Silvester als frei.</li>
+        <li><strong>Ferienkalender:</strong> Monatsansicht mit Ferien, Feiertagen, Brückentagen und deiner Auswahl.</li>
+        <li><strong>Einstellungen:</strong> Bundesland, Arbeitstage pro Woche (auch Teilzeit), haptisches Feedback an oder aus.</li>
+        <li><strong>Updates in der App:</strong> Neue Versionen suchst und installierst du direkt in den Einstellungen.</li>
+        <li><strong>Einrichtung beim ersten Start:</strong> Stundenstand, Soll-Stunden und Bundesland – auch später nachholbar.</li>
+        <li><strong>Datenschutz:</strong> Keine Konten, keine Werbung, kein Tracking. Deine Eingaben bleiben auf deinem Gerät.</li>
+      </ul>
+    </div>
+  </details>
   <p class="hint">Nach dem Download die Datei öffnen und die Installation bestätigen (eventuell musst du „Installation aus unbekannten Quellen“ erlauben). Weitere Updates findest du direkt in der App unter Einstellungen – deine Daten bleiben erhalten.</p>
   <a class="store" href="https://arthurtschik.github.io/TschikStore/">Alle Apps</a>
   <noscript><p class="meta">Der Knopf lädt auch ohne JavaScript direkt die aktuelle Version.</p></noscript>
@@ -197,19 +214,7 @@
       var blocks = parseNotes(rel.body);
       if (blocks.length && blocks[0].t === "h") blocks.shift(); // Titel steht schon in der Zeile
       blocks = blocks.filter(function (b) { return !(b.t === "p" && /^(Dieses Update kommt|Ferienrechner v\d)/.test(b.text)); });
-      if (!blocks.length) blocks = [
-        { t: "p", text: "Die erste Version mit allen Grundfunktionen:" },
-        { t: "ul", items: [
-          "**Stundenrechner:** Soll-Stunden und aktuellen Stand (Std und Min) eingeben, die App rechnet aus, wie viele Stunden du bis zu den Ferien noch sammeln musst.",
-          "**Mehrarbeit:** Anzeige, wie viel mehr du pro Tag und pro Woche arbeiten musst, und welcher Stand nach den Ferien übrig bleibt.",
-          "**Ferien und Brückentage:** frei auswählbar, mit Button „Alle Arbeitstage“ und einzeln abwählbaren Tagen.",
-          "**Schulferien online:** aktuelle Termine für alle 16 Bundesländer, bei jedem Start abgeglichen.",
-          "**Feiertage:** gesetzliche Feiertage aller Bundesländer sind fest eingebaut und werden mit eingerechnet.",
-          "**Ferienkalender:** Monatsansicht mit Ferien, Feiertagen, Brückentagen und deiner Auswahl.",
-          "**Einstellungen:** Bundesland, Arbeitstage pro Woche, haptisches Feedback und Update-Suche direkt in der App.",
-          "**Einrichtung beim ersten Start:** Stundenstand, Soll-Stunden und Bundesland, auch später nachholbar."
-        ] }
-      ];
+      if (!blocks.length) blocks = [{ t: "p", text: "Zu dieser Version gibt es keine ausführlichen Release-Notizen. Alle Funktionen findest du unter „Was kann die App?“." }];
       var body = document.getElementById("newsBody");
       blocks.forEach(function (b) {
         var el;
